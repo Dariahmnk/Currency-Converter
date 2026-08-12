@@ -6,11 +6,11 @@
 }
 
 body {
-  background-color: #34693990;
-  min-height: 100vh;
+  background-color: #8fa895;
   display: flex;
   justify-content: center;
   align-items: center;
+  min-height: 100vh;
   padding: 20px;
 }
 
@@ -18,117 +18,131 @@ body {
   background: #ffffff;
   padding: 30px;
   border-radius: 16px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   width: 100%;
-  max-width: 520px; 
+  max-width: 450px;
 }
 
-select {
-  width: 100%;
-  min-width: 0; 
+h2 {
+  font-size: 24px;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 24px;
 }
 
 .input-group, .select-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+}
+
+.input-group {
+  margin-bottom: 16px;
 }
 
 label {
-  font-size: 14px;
-  color: #666;
+  font-size: 13px;
   font-weight: 600;
+  color: #444;
 }
 
 input, select {
-  padding: 12px;
-  border: 1px solid #dcdfe6;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
   border-radius: 8px;
   font-size: 16px;
   outline: none;
   transition: border-color 0.2s;
+  background-color: #fff;
 }
 
 input:focus, select:focus {
-  border-color: #4f46e5;
+  border-color: #006400;
 }
 
 .currency-row {
   display: flex;
-  align-items: flex-end; 
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 20px;
+  gap: 8px;
+  margin-bottom: 24px;
+  width: 100%; /* Гарантує, що рядок не вийде за межі картки */
+}
+
+.currency-row .select-group {
+  flex: 1;
+  min-width: 0; 
+}
+
+select {
+  padding: 10px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+  background-color: #fff;
+  width: 100%;
+  
+  
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .swap-btn {
   background: transparent;
   border: none;
   outline: none;
-  
   font-size: 24px;
-  color: #006400; 
-  
+  color: #006400;
   cursor: pointer;
+  
+  /* Фіксуємо розмір кнопки, щоб вона не змінювала геометрію */
+  width: 40px;
+  height: 40px;
   padding: 0;
   margin: 0;
+  margin-bottom: 2px; /* Підганяє висоту під поле select */
   
-  margin-bottom: 8px;
-
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0; /* Не дає кнопці стискатися */
   
-  transition: transform 0.2s ease, color 0.2s ease;
+  /* Плавне обертання строго відносно її центру */
+  transform-origin: center center;
+  transition: transform 0.3s ease;
+  
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
-/* Клас, який будемо додавати через JS для анімації */
-.swap-btn.rotating {
-  animation: rotate180 0.4s ease-out;
-}
-
-/* Описуємо саму анімацію: прокрутка на 180 градусів */
-@keyframes rotate180 {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(180deg); }
+.swap-btn.rotated {
+  transform: rotate(180deg);
 }
 
 .result-box {
-  margin-top: 28px;
-  padding: 20px;
-  background: #f8fafc;
-  border-radius: 12px;
+  background-color: #f8faf8;
+  border-radius: 8px;
+  padding: 16px;
   text-align: center;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e5e7eb;
 }
 
 .rate-info {
-  font-size: 14px;
-  color: #64748b;
-  margin-bottom: 8px;
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 6px;
 }
 
 .result-text {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 700;
-  color: #14642b;
-}
-
-select, select option {
-  font-family: inherit; 
-  font-size: 15px;
-  color: #2d3748;
-}
-
-
-select option {
-  padding: 10px;
-  background-color: #ffffff;
-}
-.subtitle {
-  text-align: center;
-  color: #666;
-  font-size: 14px;
-  margin-top: 8px;
-  margin-bottom: 20px;
+  color: #006400;
 }

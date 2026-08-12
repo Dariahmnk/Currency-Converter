@@ -1,4 +1,3 @@
-// 1. Отримуємо елементи з DOM
 const amountInput = document.getElementById('amount');
 const fromSelect = document.getElementById('from-currency');
 const toSelect = document.getElementById('to-currency');
@@ -6,7 +5,10 @@ const swapBtn = document.getElementById('swap-btn');
 const rateInfo = document.getElementById('rate-info');
 const resultText = document.getElementById('result-text');
 
-// Функція для завантаження всіх доступних валют із сервера
+// Змінна для анімації обертання
+let isRotated = false;
+
+// Завантаження переліку валют
 async function loadCurrencies() {
   try {
     rateInfo.textContent = 'Завантаження валют...';
@@ -18,19 +20,33 @@ async function loadCurrencies() {
     fromSelect.innerHTML = '';
     toSelect.innerHTML = '';
 
+    // Отримуємо і назви валют, і назви країн (регіонів)
     const currencyNames = new Intl.DisplayNames(['uk'], { type: 'currency' });
+    const regionNames = new Intl.DisplayNames(['uk'], { type: 'region' });
 
     currencies.forEach(code => {
+      let cName = '';
+      let rName = '';
 
-      let name = '';
+      // 1. Пробуємо назву валюти
       try {
-        name = currencyNames.of(code);
-      } catch (e) {
-        name = ''; 
-      }
+        cName = currencyNames.of(code);
+      } catch (e) {}
 
-    
-      const labelText = name ? `${code} - ${name}` : code;
+      // 2. Пробуємо назву країни за першими двома літерами коду (напр. CA -> Канада)
+      try {
+        rName = regionNames.of(code.slice(0, 2));
+      } catch (e) {}
+
+      let labelText = code;
+
+      // Формуємо найповніший варіант, який вдалося знайти
+      if (cName && cName.toLowerCase() !== code.toLowerCase()) {
+        const formattedCurrency = cName.charAt(0).toUpperCase() + cName.slice(1);
+        labelText = `${code} - ${formattedCurrency}`;
+      } else if (rName) {
+        labelText = `${code} - ${rName}`;
+      }
 
       const option1 = document.createElement('option');
       option1.value = code;
@@ -53,16 +69,12 @@ async function loadCurrencies() {
     console.error(error);
   }
 }
-
-loadCurrencies();
-
-// 2. Функція для отримання курсу та розрахунку
+// Конвертація
 async function convertCurrency() {
   const amount = amountInput.value;
   const from = fromSelect.value;
   const to = toSelect.value;
 
-  // Якщо сума порожня або від'ємна
   if (amount === '' || amount < 0) {
     resultText.textContent = '0.00';
     rateInfo.textContent = 'Введіть коректну суму';
@@ -72,19 +84,12 @@ async function convertCurrency() {
   try {
     rateInfo.textContent = 'Оновлення курсу...';
 
-    // Робимо запит до API залежно від обраної базової валюти (from)
     const response = await fetch(`https://open.er-api.com/v6/latest/${from}`);
     const data = await response.json();
-
-    // Запитане API повертає об'єкт data.rates із всіма курсами
     const rate = data.rates[to];
 
-    
-    const convertedAmount = amount * rate ;
-    resultText.textContent = `${convertedAmount.toFixed(2)} ${to}` ;   
-
-
-    // Виводимо інформацію про 1 одиницю валюти
+    const convertedAmount = amount * rate;
+    resultText.textContent = `${convertedAmount.toFixed(2)} ${to}`;
     rateInfo.textContent = `1 ${from} = ${rate.toFixed(4)} ${to}`;
 
   } catch (error) {
@@ -94,28 +99,29 @@ async function convertCurrency() {
   }
 }
 
+// Кнопка SWAP (зараз повністю робоча та плавна)
 swapBtn.addEventListener('click', () => {
-  // 1. Додаємо клас анімації
-  swapBtn.classList.add('rotating');
+  // 1. Анімація повороту
+  isRotated = !isRotated;
+  if (isRotated) {
+    swapBtn.classList.add('rotated');
+  } else {
+    swapBtn.classList.remove('rotated');
+  }
 
-  // 2. Робимо саму логіку обміну (тимчасова змінна)
+  // 2. Обмін значеннями
   const temp = fromSelect.value;
   fromSelect.value = toSelect.value;
   toSelect.value = temp;
-  convertCurrency();
 
-  // 3. ХАК: Прибираємо клас анімації через 400мс (коли анімація закінчиться),
-  // щоб наступного разу її можна було запустити знову.
-  setTimeout(() => {
-    swapBtn.classList.remove('rotating');
-  }, 400); // 400мс = 0.4s (як у CSS)
+  // 3. Перерахунок
+  convertCurrency();
 });
 
-
-// 3. Слухачі подій для автоматичного перерахунку при зміні даних
+// Події зміни полів
 amountInput.addEventListener('input', convertCurrency);
 fromSelect.addEventListener('change', convertCurrency);
 toSelect.addEventListener('change', convertCurrency);
 
-// Перший автоматичний виклик при завантаженні сторінки
+// Старт проєкту
 loadCurrencies();
