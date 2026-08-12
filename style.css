@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #34693990;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.converter-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 520px; 
+}
+
+select {
+  width: 100%;
+  min-width: 0; 
+}
+
+.input-group, .select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-size: 14px;
+  color: #666;
+  font-weight: 600;
+}
+
+input, select {
+  padding: 12px;
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+  border-color: #4f46e5;
+}
+
+.currency-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px; /* трохи зменшили відступ між елементами */
+  margin-top: 20px;
+}
+
+.swap-btn {
+
+  outline: none;
+  border: none;
+
+  background-color: #ffffff; 
+  color: #14642b; 
+  border: 1px solid #dcdfe6; 
+  border-radius: 50%; 
+
+  width: 40px;  
+  height: 40px; 
+  padding: 0;
+  margin: 0 10px; 
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.2s ease; 
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+}
+
+/* Ефект при наведенні мишкою */
+.swap-btn:hover {
+  background-color: #f3f4f6; 
+  border-color: #c0c4cc; 
+  transform: rotate(180deg); 
+}
+
+
+.swap-btn:active {
+  background-color: #e5e7eb;
+  transform: rotate(180deg) scale(0.95);
+}
+
+.result-box {
+  margin-top: 28px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+}
+
+.rate-info {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.result-text {
+  font-size: 28px;
+  font-weight: 700;
+  color: #14642b;
+}
+
+select, select option {
+  font-family: inherit; 
+  font-size: 15px;
+  color: #2d3748;
+}
+
+
+select option {
+  padding: 10px;
+  background-color: #ffffff;
+}
+.subtitle {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  margin-top: 8px;
+  margin-bottom: 20px;
+}

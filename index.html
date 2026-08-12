@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конвертер валют</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="converter-card">
+    <h2>Конвертер валют</h2>
+    <p class="subtitle">Актуальний курс валют у реальному часі</p>
+
+    <div class="input-group">
+      <label for="amount">Сума:</label>
+      <input type="number" id="amount" value="100" min="0">
+    </div>
+
+    <div class="currency-row">
+      <div class="select-group">
+        <label for="from-currency">З якої:</label>
+        <select id="from-currency"></select>
+      </div>
+
+      <button id="swap-btn" class="swap-btn" title="Поміняти місцями">⇄</button>
+
+      <div class="select-group">
+        <label for="to-currency">У яку:</label>
+        <select id="to-currency"></select>
+      </div>
+    </div>
+
+    <div class="result-box">
+      <div id="rate-info" class="rate-info">Завантаження курсів...</div>
+      <div id="result-text" class="result-text">0.00</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
