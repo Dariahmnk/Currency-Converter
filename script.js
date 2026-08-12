@@ -97,4 +97,4 @@ fromSelect.addEventListener('change', convertCurrency);
 toSelect.addEventListener('change', convertCurrency);
 
 // Перший автоматичний виклик при завантаженні сторінки
-convertCurrency();
+loadCurrencies();
