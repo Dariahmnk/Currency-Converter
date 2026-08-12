@@ -9,28 +9,39 @@ const resultText = document.getElementById('result-text');
 // Функція для завантаження всіх доступних валют із сервера
 async function loadCurrencies() {
   try {
+    rateInfo.textContent = 'Завантаження валют...';
+    
     const response = await fetch('https://open.er-api.com/v6/latest/USD');
     const data = await response.json();
-    
-    // Отримуємо масив назв усіх валют (USD, EUR, UAH, JPY, GBP...)
     const currencies = Object.keys(data.rates);
 
-    // Очищаємо списки
     fromSelect.innerHTML = '';
     toSelect.innerHTML = '';
 
-    // Наповнюємо обидва списки усіма валютами
+    const currencyNames = new Intl.DisplayNames(['uk'], { type: 'currency' });
+
     currencies.forEach(code => {
+
+      let name = '';
+      try {
+        name = currencyNames.of(code);
+      } catch (e) {
+        name = ''; 
+      }
+
+    
+      const labelText = name ? `${code} - ${name}` : code;
+
       const option1 = document.createElement('option');
       option1.value = code;
-      option1.textContent = code;
-      if (code === 'USD') option1.selected = true; // За замовчуванням USD
+      option1.textContent = labelText;
+      if (code === 'USD') option1.selected = true;
       fromSelect.appendChild(option1);
 
       const option2 = document.createElement('option');
       option2.value = code;
-      option2.textContent = code;
-      if (code === 'UAH') option2.selected = true; // За замовчуванням UAH
+      option2.textContent = labelText;
+      if (code === 'UAH') option2.selected = true;
       toSelect.appendChild(option2);
     });
 
@@ -38,6 +49,8 @@ async function loadCurrencies() {
 
   } catch (error) {
     rateInfo.textContent = 'Помилка завантаження списку валют';
+    resultText.textContent = '---';
+    console.error(error);
   }
 }
 
@@ -82,12 +95,20 @@ async function convertCurrency() {
 }
 
 swapBtn.addEventListener('click', () => {
-  
+  // 1. Додаємо клас анімації
+  swapBtn.classList.add('rotating');
+
+  // 2. Робимо саму логіку обміну (тимчасова змінна)
   const temp = fromSelect.value;
   fromSelect.value = toSelect.value;
   toSelect.value = temp;
-
   convertCurrency();
+
+  // 3. ХАК: Прибираємо клас анімації через 400мс (коли анімація закінчиться),
+  // щоб наступного разу її можна було запустити знову.
+  setTimeout(() => {
+    swapBtn.classList.remove('rotating');
+  }, 400); // 400мс = 0.4s (як у CSS)
 });
 
 

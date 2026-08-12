@@ -55,48 +55,42 @@ input:focus, select:focus {
 
 .currency-row {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-end; 
   justify-content: space-between;
-  gap: 8px; /* трохи зменшили відступ між елементами */
+  gap: 10px;
   margin-top: 20px;
 }
 
 .swap-btn {
-
-  outline: none;
+  background: transparent;
   border: none;
-
-  background-color: #ffffff; 
-  color: #14642b; 
-  border: 1px solid #dcdfe6; 
-  border-radius: 50%; 
-
-  width: 40px;  
-  height: 40px; 
-  padding: 0;
-  margin: 0 10px; 
+  outline: none;
   
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  font-size: 24px;
+  color: #006400; 
   
   cursor: pointer;
-  font-size: 18px;
-  transition: all 0.2s ease; 
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+  padding: 0;
+  margin: 0;
+  
+  margin-bottom: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
-/* Ефект при наведенні мишкою */
-.swap-btn:hover {
-  background-color: #f3f4f6; 
-  border-color: #c0c4cc; 
-  transform: rotate(180deg); 
+/* Клас, який будемо додавати через JS для анімації */
+.swap-btn.rotating {
+  animation: rotate180 0.4s ease-out;
 }
 
-
-.swap-btn:active {
-  background-color: #e5e7eb;
-  transform: rotate(180deg) scale(0.95);
+/* Описуємо саму анімацію: прокрутка на 180 градусів */
+@keyframes rotate180 {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(180deg); }
 }
 
 .result-box {
